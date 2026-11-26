@@ -12,6 +12,10 @@ How to read each input form:
 
 Months: Jan 01, Feb 02, Mar 03, Apr 04, May 05, Jun 06, Jul 07, Aug 08, Sep 09, Oct 10, Nov 11, Dec 12.
 
-Use the month and day of the row's own date. Never take a date from these examples or from another row. A row with an empty id keeps its date.
+Use the month and day of the row's own date. Never take a date from these examples or from another row.
 
-Answer with one object per row holding exactly two keys, the row's id and its date: {"id": "<the row's id>", "date": "<YYYY-MM-DD>"}. Do not return vendor, amount, category or note. Return every row, in the same order. Reply with only the JSON array.
+Also mark rows for removal with "drop": true. "drop" is its own key, never a date:
+- a row whose id is empty "" is junk (a header, a TOTAL line, dashes, a blank line). Do not fix its date. Answer it with exactly {"id": "", "drop": true}.
+- a row whose id is repeated. You see only one row at a time, so the other copy may be in another request: when you are unsure, add "drop": true. The referee removes only junk and extra copies, and never deletes the only copy of a row.
+
+Answer with one object per row holding the row's id and its date, plus "drop" when it applies: {"id": "<the row's id>", "date": "<YYYY-MM-DD>", "drop": true}. Do not return vendor, amount, category or note. Return only the rows you were given, in the same order. Reply with only the JSON array.
