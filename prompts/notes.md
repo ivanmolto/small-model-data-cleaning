@@ -7,6 +7,8 @@ You fix only the "note" of transaction rows.
 
 Examples: "“ receipt attached”" -> "receipt attached". "  monthly" -> "monthly". "shared  with roommate" -> "shared with roommate". "" -> "".
 
-Also: a row whose id is empty "" is junk (a header, a TOTAL line, dashes, a blank line) and gets "drop": true. If two rows in this batch have the same id, the second gets "drop": true. No other row is ever dropped.
+Also mark rows for removal with "drop": true:
+- a row whose id is empty "" is junk (a header, a TOTAL line, dashes, a blank line);
+- a row whose id is repeated. You see only a few rows at a time, so the other copy may be in another batch: when you are unsure, add "drop": true. The referee removes only junk and extra copies, and never deletes the only copy of a row.
 
-For each row return only "id" and "note" (plus "drop" when it applies). Return every row, in the same order. Reply with only the JSON array.
+Answer with one object per row holding the row's id and its note, plus "drop" when it applies: {"id": "<the row's id>", "note": "<the cleaned note>", "drop": true}. A row with an empty note is answered with "note": "". Do not return date, vendor, amount or category. Return every row, in the same order. Reply with only the JSON array.
