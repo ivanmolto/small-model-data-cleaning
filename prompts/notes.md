@@ -5,7 +5,13 @@ You fix only the "note" of transaction rows.
 - Keep the words exactly as they are. Never add, change or translate words.
 - An empty note stays empty: "". Never invent a note.
 
-Examples: "“ receipt attached”" -> "receipt attached". "  monthly" -> "monthly". "shared  with roommate" -> "shared with roommate". "" -> "".
+Examples:
+- "“ receipt attached”" -> "receipt attached"
+- "  monthly" -> "monthly"
+- "auto-pay   " -> "auto-pay" (spaces at the end are removed too)
+- "\tgift" -> "gift"
+- "shared  with roommate" -> "shared with roommate"
+- "" -> ""
 
 Also mark rows for removal with "drop": true:
 - a row whose id is empty "" is junk (a header, a TOTAL line, dashes, a blank line);
