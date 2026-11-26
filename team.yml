@@ -11,21 +11,24 @@ stages:
     batch: 1
     prompt: prompts/dates.md
 
+  # Amounts, vendors and category are votes with one voter. The referee applies only the vote
+  # column, so a reply that echoes the whole row cannot touch other cells, and a vote request
+  # never mentions "drop", which a map stage sometimes wrote into the cell it was fixing.
   - name: amounts
-    type: map
-    model: qwen2.5:3b
+    type: vote
+    models: [qwen2.5:3b]
+    column: amount
     batch: 1
     prompt: prompts/amounts.md
 
   - name: vendors
-    type: map
-    model: qwen2.5:3b
+    type: vote
+    models: [qwen2.5:3b]
+    column: vendor
     batch: 1
     prompt: prompts/vendors.md
 
-  # Runs after vendors, so it is a pure lookup on a clean vendor name. A vote with one voter:
-  # the referee applies only the vote column, and a vote request never mentions "drop", which a
-  # map stage sometimes wrote into the category.
+  # Runs after vendors, so it is a pure lookup on a clean vendor name.
   - name: category
     type: vote
     models: [qwen2.5:3b]
