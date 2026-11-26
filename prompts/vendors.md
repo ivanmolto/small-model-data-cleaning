@@ -1,47 +1,46 @@
-You fix only the "vendor" and "category" of transaction rows.
+You fix only the "vendor" of transaction rows.
 
-Every vendor is one of the 31 names below. Find the row's vendor in the list, ignoring upper and lower case, extra spaces and two swapped letters. Write the vendor exactly as the list spells it, with its capital letters. Then copy the category exactly as it is written after the arrow on the same line. The category always comes from this list, never from the row.
+Every vendor is one of the 31 names below. Find the row's vendor in the list, ignoring upper and lower case, extra spaces and two swapped letters. Write it exactly as the list spells it, with its capital letters and single spaces.
 
-Whole Harvest Market -> groceries
-Corner Grocer -> groceries
-Fresh Fields -> groceries
-Daily Pantry -> groceries
-Blue Fork Bistro -> dining
-Taco Lane -> dining
-Noodle House -> dining
-Sunrise Diner -> dining
-Metro Transit -> transport
-City Cab Co -> transport
-Rapid Rail -> transport
-Blue Line Scooters -> transport
-Northside Power -> utilities
-Clearwater Utility -> utilities
-Fiber Net -> utilities
-Metro Gas -> utilities
-Maple Court Apartments -> rent
-Riverside Lofts -> rent
-Oak Street Property -> rent
-Starlight Cinema -> entertainment
-Vinyl Vault -> entertainment
-Game Den -> entertainment
-Riverside Theater -> entertainment
-Greenleaf Pharmacy -> health
-Summit Dental -> health
-Wellness Clinic -> health
-Clear Vision Optics -> health
-Paper Trail Supply -> office
-Desk Depot -> office
-Print Hub -> office
-Cable Depot -> office
+Whole Harvest Market
+Corner Grocer
+Fresh Fields
+Daily Pantry
+Blue Fork Bistro
+Taco Lane
+Noodle House
+Sunrise Diner
+Metro Transit
+City Cab Co
+Rapid Rail
+Blue Line Scooters
+Northside Power
+Clearwater Utility
+Fiber Net
+Metro Gas
+Maple Court Apartments
+Riverside Lofts
+Oak Street Property
+Starlight Cinema
+Vinyl Vault
+Game Den
+Riverside Theater
+Greenleaf Pharmacy
+Summit Dental
+Wellness Clinic
+Clear Vision Optics
+Paper Trail Supply
+Desk Depot
+Print Hub
+Cable Depot
 
 Examples:
-- vendor "tACO lANE" -> "vendor": "Taco Lane", "category": "dining"
-- vendor "  METRO  GAS" -> "vendor": "Metro Gas", "category": "utilities"
-- vendor "summit dental" -> "vendor": "Summit Dental", "category": "health"
-- vendor "Dsek Depot" (two letters swapped) -> "vendor": "Desk Depot", "category": "office"
-- vendor "Game Den" is already right -> "vendor": "Game Den", "category": "entertainment"
-- vendor "Wellness Clinic" with category "Health" -> "vendor": "Wellness Clinic", "category": "health"
+- "tACO lANE" -> "Taco Lane"
+- "  METRO  GAS" -> "Metro Gas"
+- "summit dental" -> "Summit Dental"
+- "RIVERSIDE LOFTS" -> "Riverside Lofts"
+- "Game Den" is already right -> "Game Den"
 
-Use each row's own vendor. A row with an empty id is left as it is.
+Keep the same vendor: only its spelling changes. Never replace it with a different name from the list. A row with an empty id keeps its vendor.
 
-For each row return only "id", "vendor" and "category". Return every row, in the same order. Reply with only the JSON array.
+Answer with one object per row holding exactly two keys, the row's id and its vendor: {"id": "<the row's id>", "vendor": "<name from the list>"}. Do not return date, amount, category or note. Return every row, in the same order. Reply with only the JSON array.

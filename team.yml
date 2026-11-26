@@ -1,28 +1,36 @@
-# One narrow job per stage: a 3B model that rewrites a whole row breaks cells it was not asked
-# about, so each stage here reads the full row but returns only the id and its own column(s).
-# The referee merges an answer by id and key, so a stage cannot damage a column it does not return.
+# One narrow job per stage, one row per request.
+# A 3B model that rewrites a whole row breaks cells it was not asked about, and in a batch it
+# copies values from one row into another. So each stage reads a single full row and returns
+# only the id and its own column. The referee merges an answer by id and key, so a stage cannot
+# damage a column it does not return.
 name: one-column-each
 stages:
   - name: dates
     type: map
     model: qwen2.5:3b
-    batch: 5
+    batch: 1
     prompt: prompts/dates.md
 
   - name: amounts
     type: map
     model: qwen2.5:3b
-    batch: 5
+    batch: 1
     prompt: prompts/amounts.md
 
   - name: vendors
     type: map
     model: qwen2.5:3b
-    batch: 5
+    batch: 1
     prompt: prompts/vendors.md
 
-  - name: notes
+  - name: category      # runs after vendors, so it is a pure lookup on a clean vendor name
     type: map
     model: qwen2.5:3b
-    batch: 5
+    batch: 1
+    prompt: prompts/category.md
+
+  - name: notes         # last: also marks junk and repeated ids for the referee to remove
+    type: map
+    model: qwen2.5:3b
+    batch: 1
     prompt: prompts/notes.md
