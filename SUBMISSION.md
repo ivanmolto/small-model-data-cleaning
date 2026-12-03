@@ -345,4 +345,4 @@ Ollama already knows (size, quantization, context).
 
 ## 4. Video
 
-Screen recording, up to 3 minutes: `make fight` running, fight card, and what changed in `team.yml` and why.
+Screen recording `make fight` running at https://youtu.be/xnk35I84WPA
