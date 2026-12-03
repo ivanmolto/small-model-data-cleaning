@@ -345,4 +345,4 @@ Ollama already knows (size, quantization, context).
 
 ## 4. Video
 
-Screen recording `make fight` running at https://youtu.be/xnk35I84WPA
+Screen recording `make fight` running at https://youtu.be/cVacpWG2fnQ
